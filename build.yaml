@@ -1,11 +1,8 @@
 include:
  - board: seeeduino_xiao_ble
-   shield: uollp
-   snippet: studio-rpc-usb-uart
-   artifact-name: uollp
- - board: seeeduino_xiao_ble
    shield: uollp_left
    snippet: studio-rpc-usb-uart
+   cmake-args: -DCONFIG_ZMK_STUDIO=y
    artifact-name: uollp_left
  - board: seeeduino_xiao_ble
    shield: uollp_right

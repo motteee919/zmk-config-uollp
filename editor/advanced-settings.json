@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "combos": [
+    {
+      "id": "00000001",
+      "name": "E＋I → Tab",
+      "positions": [
+        10,
+        11
+      ],
+      "layer": 0,
+      "timeout": 50,
+      "output": 458795
+    },
+    {
+      "id": "00000002",
+      "name": "Q＋L → Esc",
+      "positions": [
+        0,
+        1
+      ],
+      "layer": 0,
+      "timeout": 50,
+      "output": 458793
+    },
+    {
+      "id": "00000003",
+      "name": "T＋N → かな",
+      "positions": [
+        16,
+        17
+      ],
+      "layer": 0,
+      "timeout": 50,
+      "output": 458896
+    },
+    {
+      "id": "00000004",
+      "name": "A＋O → 英数",
+      "positions": [
+        12,
+        13
+      ],
+      "layer": 0,
+      "timeout": 50,
+      "output": 458897
+    }
+  ],
+  "macros": [
+    {
+      "id": "a1b2c301",
+      "name": "例：ABCを順に入力",
+      "wait": 30,
+      "tap": 20,
+      "keys": [
+        458756,
+        458757,
+        458758
+      ]
+    }
+  ],
+  "dances": [
+    {
+      "id": "a1b2c302",
+      "name": "例：1回Tab・2回Esc",
+      "term": 200,
+      "outputs": [
+        458795,
+        458793
+      ]
+    }
+  ],
+  "timing": {
+    "modTap": {
+      "term": 200,
+      "flavor": "hold-preferred"
+    },
+    "layerTap": {
+      "term": 200,
+      "flavor": "tap-preferred"
+    }
+  }
+}

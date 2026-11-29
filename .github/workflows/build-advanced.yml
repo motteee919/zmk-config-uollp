@@ -1,0 +1,35 @@
+name: Build uollp advanced editor firmware
+on:
+  push:
+    branches: ['editor/**', feat/advanced-editor]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-left:
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch firmware dependencies
+        run: |
+          west init -l config
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+      - name: Apply Bluetooth Studio fix
+        run: |
+          git -C zmk checkout acfd8e5ea76cf23ad1c9b6b99848f97a95224257
+          git -C zmk apply --check ../patches/studio-ble-indications.patch
+          git -C zmk apply ../patches/studio-ble-indications.patch
+      - name: Build left half
+        run: >-
+          west build -s zmk/app -d build-left -b seeeduino_xiao_ble
+          -S studio-rpc-usb-uart --
+          -DZMK_CONFIG=${GITHUB_WORKSPACE}/config
+          -DSHIELD=uollp_left -DCONFIG_ZMK_STUDIO=y
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uollp-advanced-left
+          path: build-left/zephyr/zmk.uf2
+          if-no-files-found: error
