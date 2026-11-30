@@ -28,6 +28,55 @@
             tapping-term-ms = <200>;
             bindings = <&kp 0x7002b>, <&kp 0x70029>;
         };
+        uollp_shift_5a1f0002: uollp_shift_5a1f0002 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "通常/Shift 70008:2070008:modTap:700e0 [uollp_shift_5a1f0002]";
+            mods = <0x22>;
+            bindings = <&kp 0x70008>, <&kp 0x2070008>;
+        };
+        uollp_shold_5a1f0002: uollp_shold_5a1f0002 {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            display-name = "通常/Shift 70008:2070008:modTap:700e0 [uollp_shold_5a1f0002]";
+            tapping-term-ms = <200>; flavor = "hold-preferred";
+            bindings = <&kp>, <&uollp_shift_5a1f0002>;
+        };
+        uollp_shift_5a1f0003: uollp_shift_5a1f0003 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "通常/Shift 7002c:207002c:layerTap:1 [uollp_shift_5a1f0003]";
+            mods = <0x22>;
+            bindings = <&kp 0x7002c>, <&kp 0x207002c>;
+        };
+        uollp_shold_5a1f0003: uollp_shold_5a1f0003 {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            display-name = "通常/Shift 7002c:207002c:layerTap:1 [uollp_shold_5a1f0003]";
+            tapping-term-ms = <200>; flavor = "tap-preferred";
+            bindings = <&mo>, <&uollp_shift_5a1f0003>;
+        };
+        uollp_shift_5a1f0011: uollp_shift_5a1f0011 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "通常/Shift 70036:207001e:key:0 [uollp_shift_5a1f0011]";
+            mods = <0x22>;
+            bindings = <&kp 0x70036>, <&kp 0x207001e>;
+        };
+        uollp_shift_5a1f0012: uollp_shift_5a1f0012 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "通常/Shift 70037:2070038:key:0 [uollp_shift_5a1f0012]";
+            mods = <0x22>;
+            bindings = <&kp 0x70037>, <&kp 0x2070038>;
+        };
+        uollp_shift_5a1f0013: uollp_shift_5a1f0013 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "通常/Shift 7002d:2070087:key:0 [uollp_shift_5a1f0013]";
+            mods = <0x22>;
+            bindings = <&kp 0x7002d>, <&kp 0x2070087>;
+        };
     };
     combos {
         compatible = "zmk,combos";
@@ -62,36 +111,36 @@
         layer_0 {
             display-name = "QWERTY";
             bindings = <
-                &kp 0x70014  &kp 0x7000f  &kp 0x70018  &kp 0x7002d  &kp 0x70029  &kp 0x70009  &kp 0x7001a  &kp 0x70015  &kp 0x7001c  &kp 0x70013
-                &mt 0x700e0 0x70008  &kp 0x7000c  &kp 0x70004  &kp 0x70012  &kp 0x7000a  &kp 0x7000e  &kp 0x70017  &kp 0x70011  &kp 0x70016  &mt 0x700e4 0x7000b
+                &kp 0x70014  &kp 0x7000f  &kp 0x70018  &uollp_shift_5a1f0011  &uollp_shift_5a1f0012  &kp 0x70009  &kp 0x7001a  &kp 0x70015  &kp 0x7001c  &kp 0x70013
+                &mt 0x700e0 0x70008  &kp 0x7000c  &kp 0x70004  &kp 0x70012  &uollp_shift_5a1f0013  &kp 0x7000e  &kp 0x70017  &kp 0x70011  &kp 0x70016  &mt 0x700e4 0x7000b
                 &mt 0x700e1 0x7001d  &kp 0x7001d  &kp 0x7001b  &kp 0x70006  &kp 0x70019  &kp 0x7000a  &kp 0x70007  &kp 0x70010  &kp 0x7000d  &mt 0x700e5 0x70005
-                &kp 0x700e3  &kp 0x700e3  &kp 0x700e2  &kp 0x70036  &lt 0x1 0x7002c  &lt 0x2 0x70028  &kp 0x7002a  &kp 0x7004c  &kp 0x207002d  &kp 0x70029
+                &kp 0x700e3  &kp 0x700e2  &kp 0x70037  &kp 0x70036  &lt 0x1 0x7002c  &lt 0x2 0x70028  &kp 0x7002a  &kp 0x7004c  &none  &none
             >;
         };
         layer_1 {
             display-name = "Numbers";
             bindings = <
-                &kp 0x7001e  &kp 0x7001e  &kp 0x7001f  &kp 0x70020  &kp 0x7002f  &kp 0x70030  &kp 0x70024  &kp 0x70025  &kp 0x70026  &kp 0x70027
-                &kp 0x207001e  &kp 0x70021  &kp 0x70022  &kp 0x70023  &kp 0x207002f  &kp 0x2070030  &kp 0x2070024  &kp 0x2070025  &kp 0x2070026  &kp 0x2070027
-                &trans  &kp 0x70024  &kp 0x70025  &kp 0x70026  &kp 0x2070026  &kp 0x2070027  &kp 0x7002e  &kp 0x70034  &kp 0x2070034  &trans
-                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp 0x7002e  &kp 0x7001e  &kp 0x7001f  &kp 0x70020  &kp 0x70027  &kp 0x70030  &none  &none  &kp 0x70089  &kp 0x2070021
+                &kp 0x2070034  &kp 0x70021  &kp 0x70022  &kp 0x70023  &kp 0x207002d  &kp 0x2070030  &kp 0x2070026  &none  &kp 0x2070024  &none
+                &kp 0x70038  &kp 0x70024  &kp 0x70025  &kp 0x70026  &kp 0x70037  &none  &none  &kp 0x70034  &kp 0x2070034  &trans
+                &kp 0x2070033  &none  &none  &none  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
         layer_2 {
             display-name = "Navigation";
             bindings = <
-                &kp 0x7003a  &kp 0x7003b  &kp 0x7003c  &kp 0x7003d  &kp 0x7003e  &kp 0x7003f  &kp 0x70040  &kp 0x70052  &kp 0x70042  &kp 0x70043
-                &kp 0x7003f  &kp 0x70040  &kp 0x70041  &kp 0x70042  &kp 0x7004a  &kp 0x7004d  &kp 0x70050  &kp 0x70051  &kp 0x7004f  &kp 0x7004c
-                &kp 0x7003f  &kp 0x70040  &kp 0x70041  &kp 0x70042  &kp 0x7004e  &kp 0x70049  &kp 0xc00e2  &kp 0xc00ea  &kp 0xc00e9  &trans
-                &kp 0x70043  &kp 0x70043  &kp 0x70044  &kp 0x70037  &trans  &trans  &trans  &trans  &trans  &trans
+                &none  &none  &none  &none  &none  &none  &kp 0x7004a  &kp 0x70052  &kp 0x7004d  &kp 0xc00e9
+                &none  &kp 0x2070089  &kp 0x7002f  &kp 0x2070025  &none  &none  &kp 0x70050  &kp 0x70051  &kp 0x7004f  &kp 0xc00ea
+                &none  &none  &none  &none  &kp 0x7004e  &none  &none  &trans  &none  &kp 0xc00e2
+                &none  &none  &none  &none  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
         layer_3 {
             display-name = "Bluetooth";
             bindings = <
-                &bt 0x3 0x0  &bt 0x3 0x1  &bt 0x3 0x2  &bt 0x3 0x3  &bt 0x3 0x4  &none  &none  &none  &none  &none
-                &out 0x1  &out 0x2  &none  &none  &none  &none  &none  &none  &none  &none
-                &none  &none  &kp 0x70068  &none  &none  &none  &none  &none  &none  &none
+                &bt 0x3 0x0  &bt 0x3 0x1  &bt 0x3 0x2  &bt 0x3 0x3  &bt 0x3 0x4  &kp 0x7003a  &kp 0x7003b  &kp 0x7003c  &kp 0x7003d  &kp 0x7003e
+                &out 0x1  &out 0x2  &none  &kp 0x507004c  &none  &kp 0x7003f  &kp 0x70040  &kp 0x70041  &kp 0x70042  &kp 0x70043
+                &none  &none  &kp 0x70068  &none  &none  &kp 0x70044  &kp 0x70045  &none  &none  &none
                 &none  &none  &none  &trans  &trans  &trans  &trans  &none  &bt 0x0 0x0  &bootloader
             >;
         };
