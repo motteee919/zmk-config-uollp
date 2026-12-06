@@ -22,6 +22,10 @@ jobs:
           git -C zmk checkout acfd8e5ea76cf23ad1c9b6b99848f97a95224257
           git -C zmk apply --check ../patches/studio-ble-indications.patch
           git -C zmk apply ../patches/studio-ble-indications.patch
+      - name: Apply editable Shift support
+        run: |
+          git -C zmk apply --check ../patches/live-shift.patch
+          git -C zmk apply ../patches/live-shift.patch
       - name: Build left half
         run: >-
           west build -s zmk/app -d build-left -b seeeduino_xiao_ble
