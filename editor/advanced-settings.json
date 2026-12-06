@@ -10,7 +10,7 @@
       ],
       "layer": 0,
       "timeout": 50,
-      "output": 458795
+      "output": 458806
     },
     {
       "id": "00000002",
@@ -44,6 +44,28 @@
       "layer": 0,
       "timeout": 50,
       "output": 458897
+    },
+    {
+      "id": "79bfdf0d",
+      "name": "I,A → ,",
+      "positions": [
+        11,
+        12
+      ],
+      "layer": 0,
+      "timeout": 50,
+      "output": 458793
+    },
+    {
+      "id": "c6a004d4",
+      "name": "N,S →　.",
+      "positions": [
+        17,
+        18
+      ],
+      "layer": 0,
+      "timeout": 50,
+      "output": 458807
     }
   ],
   "macros": [
@@ -79,5 +101,57 @@
       "term": 200,
       "flavor": "tap-preferred"
     }
-  }
+  },
+  "shifts": [
+    {
+      "id": "5a1f0002",
+      "layerId": 0,
+      "position": 10,
+      "enabled": false,
+      "kind": "modTap",
+      "hold": 458976,
+      "normal": 458760,
+      "shifted": 34013192
+    },
+    {
+      "id": "5a1f0003",
+      "layerId": 0,
+      "position": 34,
+      "enabled": false,
+      "kind": "layerTap",
+      "hold": 1,
+      "normal": 458796,
+      "shifted": 34013228
+    },
+    {
+      "layerId": 0,
+      "position": 3,
+      "enabled": true,
+      "kind": "key",
+      "hold": 0,
+      "normal": 458806,
+      "shifted": 34013214,
+      "id": "5a1f0011"
+    },
+    {
+      "layerId": 0,
+      "position": 4,
+      "enabled": true,
+      "kind": "key",
+      "hold": 0,
+      "normal": 458807,
+      "shifted": 34013240,
+      "id": "5a1f0012"
+    },
+    {
+      "id": "5a1f0013",
+      "layerId": 0,
+      "position": 14,
+      "enabled": true,
+      "kind": "key",
+      "hold": 0,
+      "normal": 458797,
+      "shifted": 34013319
+    }
+  ]
 }
